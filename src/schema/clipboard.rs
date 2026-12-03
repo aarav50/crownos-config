@@ -8,12 +8,13 @@
 crate::section! {
     pub struct Clipboard in "clipboard", keys ClipboardKey {
         /// How many past copies to remember. Zero keeps only the current one.
-        pub history_size as HistorySize: u32 = 50,
+        pub history_size as HistorySize: u32 = 10,
 
         /// The largest copy kept, in MiB, counting every format it was offered
         /// in. Anything bigger still pastes while its app is running but is
-        /// neither remembered nor kept alive after it exits.
-        pub max_entry_mib as MaxEntryMib: u32 = 16,
+        /// neither remembered nor kept alive after it exits. Kept small, so a
+        /// large copy (a video, a big image) never makes the system slow.
+        pub max_entry_mib as MaxEntryMib: u32 = 1,
 
         /// Also keep the primary selection (middle-click paste) alive after
         /// its app exits. Off by default: it changes on every text highlight.

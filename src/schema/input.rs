@@ -52,7 +52,12 @@ crate::section! {
         pub keyboard_repeat_rate as KeyboardRepeatRate:u16 = 200,
 
         /// Swap the Caps Lock and Escape keys.
-        pub swap_caps_and_esc as SwapCapsAndEsc: bool = true
+        pub swap_caps_and_esc as SwapCapsAndEsc: bool = true,
+
+        /// Swap the Control and Super keys on both sides, so that the ⌘ Command key of
+        /// an Apple keyboard does what Control does (⌘C copies) and Control does what
+        /// Super does (the desktop's own shortcuts).
+        pub swap_ctrl_and_super as SwapCtrlAndSuper: bool = false
     }
 }
 
@@ -99,5 +104,6 @@ mod tests {
             .expect("parse partial input section");
 
         assert!(input.swap_caps_and_esc);
+        assert!(!input.swap_ctrl_and_super);
     }
 }

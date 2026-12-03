@@ -20,6 +20,8 @@ crate::section! {
         /// Overrides `appearance.bar_height`.
         pub height as Height: Option<u32> = None,
         pub position as Position: BarPosition = BarPosition::Top,
+        /// The clock reads 24-hour time (`15:42`); off, 12-hour time (`3:42 PM`).
+        pub clock_24_hour as Clock24Hour: bool = true,
         /// Detach the bar from the screen edge by `margin`.
         pub floating as Floating: bool = false,
         pub margin as Margin: u16 = 0,

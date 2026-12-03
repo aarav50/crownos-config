@@ -47,6 +47,7 @@ pub mod clipboard;
 pub mod compositor;
 pub mod context_access;
 pub mod display;
+pub mod file_index;
 pub mod files;
 pub mod glass;
 pub mod input;
@@ -83,6 +84,7 @@ pub use context_access::{
     LauncherFileError, LauncherMap, Scope, ScopeSet, USER_FLATPAK_ENGINE, allowed_scopes,
 };
 pub use display::{Display, DisplayKey};
+pub use file_index::{FileIndex, FileIndexKey};
 pub use files::{Files, FilesKey, SortKey, TagColor, ViewMode};
 pub use glass::{EdgeGlow, Glass, GlassKey};
 pub use input::{Input, InputKey};

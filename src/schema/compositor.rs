@@ -134,6 +134,10 @@ crate::section! {
         /// Whether a workspace switch acts on the focused output or on all outputs.
         pub workspace_scope as Scope: WorkspaceScope = WorkspaceScope::PerMonitor,
         pub focus_follows_mouse as FocusFollowsMouse: bool = false,
+        /// On a floating workspace, a window that goes full screen moves to a new
+        /// desktop of its own just after the one it left, as on macOS. It comes back
+        /// when it leaves full screen, and the desktop goes away.
+        pub fullscreen_desktop as FullscreenDesktop: bool = false,
         /// Kanshi-style configurations sometimes overlap outputs by a pixel on
         /// purpose. The compositor's model cannot represent that, so it is
         /// refused unless this says otherwise.
